@@ -1,38 +1,432 @@
+:root {
+  --primary-color: #2a7d8c;
+  --secondary-color: #e3f2f6;
+  --accent-color: #f4a261;
+  --text-color: #2f2f2f;
+  --background-color: #fdfdfd;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
 .App {
+  text-align: center;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background-color: var(--primary-color);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.header nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.header nav a:hover {
+  opacity: 0.8;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(
+      rgba(42, 125, 140, 0.75),
+      rgba(42, 125, 140, 0.75)
+    ),
+    url("https://elordenmundial.com/wp-content/uploads/2024/06/jerusalen-a-quien-pertenece-israel-palestina.jpg")
+      center/cover no-repeat;
+  color: var(--white);
+  padding: 5rem 2rem;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.hero-button {
+  background-color: var(--accent-color);
+  color: var(--white);
+  padding: 0.8rem 2rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 162, 97, 0.5);
+}
+
+/* Sections */
+.section {
+  padding: 3rem 2rem;
+  background-color: var(--white);
+}
+
+.section:nth-child(even) {
+  background-color: var(--secondary-color);
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+}
+
+/* Cards */
+.cards-container {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card,
+.verse-card,
+.testimonial-card {
+  background-color: var(--white);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(42, 125, 140, 0.1);
+  padding: 1.5rem;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before,
+.verse-card::before,
+.testimonial-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background-color: rgba(42, 125, 140, 0.1);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.card h3,
+.verse-card h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+}
+
+.card p,
+.verse-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.card-author,
+.testimonial-author {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Buttons */
+.card-button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.2rem;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.card-button:hover {
+  background-color: #236977;
+}
+
+/* Videos section */
+.video-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.video-card {
+  background-color: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(42, 125, 140, 0.12);
+  overflow: hidden;
+  text-align: left;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-top: 56.25%; /* 16:9 */
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-card h3 {
+  margin: 1rem 1.5rem 0.5rem;
+  color: var(--primary-color);
+}
+
+.video-card p {
+  margin: 0 1.5rem 1.5rem;
+  color: #555;
+}
+
+/* Testimonios */
+.testimonial-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.share-testimony {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary-color), #3e9aa9);
+  color: var(--white);
+}
+
+.share-testimony h3 {
+  margin-top: 0;
+}
+
+.share-testimony a {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  background-color: #1f1f1f;
+  color: var(--white);
+  padding: 1.5rem 2rem;
+  margin-top: auto;
+}
+
+.footer-links {
+  margin-top: 0.5rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1.5rem;
 }
 
-.App-link {
-  color: #61dafb;
+.footer-links a {
+  color: var(--white);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.footer-links a:hover {
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+  }
+}
+
+.section.historias {
+  background: linear-gradient(180deg, #e3f2f6 0%, #fdfdfd 100%);
+}
+
+
+.header {
+  background-color: var(--primary-color);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  gap: 1rem;
+}
+
+/* Nav por defecto (pantallas grandes) */
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.nav a:hover {
+  opacity: 0.8;
+}
+
+/* Botón hamburguesa */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  padding: 0;
+}
+
+.menu-toggle span,
+.menu-toggle span::before,
+.menu-toggle span::after {
+  content: "";
+  width: 100%;
+  height: 3px;
+  background-color: var(--white);
+  position: absolute;
+  left: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle span {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.menu-toggle span::before {
+  top: -10px;
+}
+
+.menu-toggle span::after {
+  top: 10px;
+}
+
+.menu-toggle.active span {
+  background: transparent;
+}
+
+.menu-toggle.active span::before {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.menu-toggle.active span::after {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+/* --- Vista móvil (pantallas <= 900 px) --- */
+@media (max-width: 900px) {
+  .header {
+    position: sticky;
+    top: 0;
+    padding: 1rem 1.5rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--primary-color);
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    padding: 1rem 0;
+    gap: 0;
+  }
+
+  .nav li {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .nav li:first-child {
+    border-top: none;
+  }
+
+  .nav a {
+    display: block;
+    padding: 0.9rem 1.5rem;
+    text-align: left;
   }
 }
